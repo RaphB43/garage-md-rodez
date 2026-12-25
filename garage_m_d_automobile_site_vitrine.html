@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GARAGE M&D AUTOMOBILE | Entretien & Réparation toutes marques à Rodez</title>
+  <meta name="description" content="Garage M&D Automobile à Rodez (6 Avenue de la Gineste). Entretien, révision, mécanique générale, diagnostic électronique, freinage et pneumatiques toutes marques." />
+
+  <!-- Google Fonts : Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0f172a',
+            slateCard: '#1e293b',
+            accent: {
+              DEFAULT: '#ea580c',
+              hover: '#c2410c',
+              light: '#fff7ed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animations fluides au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Motif discret de fond pour la section Hero */
+    .hero-bg {
+      background-image:
+        linear-gradient(125deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.82) 55%, rgba(30, 41, 59, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-accent selection:text-white">
+
+  <!-- 1. EN-TÊTE (NAVBAR) STICKY -->
+  <header id="top" class="sticky top-0 z-50 bg-slateDark/95 backdrop-blur-md border-b border-slate-800 text-white transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo texte -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-accent flex items-center justify-center shadow-lg shadow-orange-600/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight block">
+              M&amp;D <span class="text-accent">AUTOMOBILE</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-widest text-slate-400 font-medium block">Rodez • Aveyron</span>
+          </div>
+        </a>
+
+        <!-- Liens de navigation desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#apropos" class="hover:text-white transition-colors">À propos</a>
+          <a href="#horaires" class="hover:text-white transition-colors">Horaires</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Bouton d'action rapide + Menu mobile -->
+        <div class="flex items-center gap-3">
+          <a href="tel:0760623090" class="hidden sm:inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-orange-600/20 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>07 60 62 30 90</span>
+          </a>
+
+          <!-- Bouton hamburger mobile -->
+          <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl bg-slateCard text-slate-200 hover:text-white hover:bg-slate-700 transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu déroulant mobile -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-slate-800 space-y-2">
+        <a href="#services" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slateCard font-medium">Services</a>
+        <a href="#apropos" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slateCard font-medium">À propos</a>
+        <a href="#horaires" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slateCard font-medium">Horaires</a>
+        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slateCard font-medium">Contact</a>
+        <a href="tel:0760623090" class="flex items-center justify-center gap-2 mt-3 bg-accent hover:bg-accent-hover text-white font-semibold py-3 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          Appeler : 07 60 62 30 90
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SECTION HERO -->
+  <section class="hero-bg relative overflow-hidden text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs sm:text-sm font-medium text-orange-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span>6 Avenue de la Gineste, 12000 Rodez</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] mb-6">
+          Votre garage automobile de <span class="text-accent">confiance</span> à Rodez
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl">
+          Entretien courant, réparation mécanique toutes marques et diagnostic électronique de précision. Un savoir-faire indépendant, transparent et réactif au service de votre véhicule.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="tel:0760623090" class="inline-flex items-center justify-center gap-2.5 bg-accent hover:bg-accent-hover text-white font-semibold px-7 py-4 rounded-xl shadow-xl shadow-orange-600/25 transition-all hover:-translate-y-0.5 text-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            Prendre rendez-vous / Appeler
+          </a>
+          <a href="#services" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-7 py-4 rounded-xl backdrop-blur-sm transition-all text-center">
+            Découvrir nos services
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BANDEAU D'ATOUTS -->
+  <section class="relative z-20 -mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="reveal bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-100 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-slateDark text-base">Devis transparent</h3>
+          <p class="text-sm text-slate-600 mt-1">Tarifs clairs annoncés avant toute intervention.</p>
+        </div>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-100 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-slateDark text-base">Toutes marques</h3>
+          <p class="text-sm text-slate-600 mt-1">Essence, diesel, hybride : pièces de qualité.</p>
+        </div>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-100 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-slateDark text-base">Intervention rapide</h3>
+          <p class="text-sm text-slate-600 mt-1">Prise en charge réactive pour limiter l'immobilisation.</p>
+        </div>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl p-6 shadow-xl shadow-slate-900/5 border border-slate-100 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-slateDark text-base">Proximité Rodez</h3>
+          <p class="text-sm text-slate-600 mt-1">Accès facile au 6 Avenue de la Gineste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION SERVICES -->
+  <section id="services" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-accent font-semibold text-sm uppercase tracking-widest">Nos prestations</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slateDark mt-2">
+          Des services complets pour votre sécurité
+        </h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">
+          De la simple vidange aux réparations techniques, notre atelier prend soin de votre voiture avec rigueur.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Service 1 -->
+        <div class="reveal group bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-slateDark text-white group-hover:bg-accent flex items-center justify-center transition-colors mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark mb-3">Entretien &amp; Révision</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Vidange huile moteur, remplacement des filtres, mise à niveau des liquides et révision complète selon les préconisations constructeur.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="reveal group bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-slateDark text-white group-hover:bg-accent flex items-center justify-center transition-colors mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark mb-3">Mécanique générale</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Kit de distribution, embrayage, échappement, alternateur, démarreur et réparations moteur sur véhicules toutes marques.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="reveal group bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-slateDark text-white group-hover:bg-accent flex items-center justify-center transition-colors mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark mb-3">Diagnostic électronique</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Passage à la valise de diagnostic multi-marques pour identifier rapidement les voyants moteur, défauts ABS et pannes électroniques.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="reveal group bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-slateDark text-white group-hover:bg-accent flex items-center justify-center transition-colors mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark mb-3">Freinage &amp; Suspension</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Contrôle et remplacement des disques, plaquettes, étriers, amortisseurs et rotules pour une tenue de route optimale.
+          </p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="reveal group bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-slateDark text-white group-hover:bg-accent flex items-center justify-center transition-colors mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12a3 3 0 106 0 3 3 0 00-6 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark mb-3">Pneumatiques</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Montage, équilibrage, réparation de crevaison et conseil sur le choix de vos pneus été, hiver ou 4 saisons.
+          </p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="reveal group bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-slateDark text-white group-hover:bg-accent flex items-center justify-center transition-colors mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark mb-3">Pré-contrôle technique</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Vérification des points de sécurité essentiels avant votre passage au contrôle technique pour éviter toute contre-visite.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECTION À PROPOS -->
+  <section id="apropos" class="py-20 sm:py-24 bg-slateDark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="text-accent font-semibold text-sm uppercase tracking-widest">À propos du garage</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2 mb-6 leading-tight">
+            Un atelier indépendant à taille humaine au cœur de Rodez
+          </h2>
+          <p class="text-slate-300 leading-relaxed text-base sm:text-lg mb-6">
+            Situé au <strong class="text-white">6 Avenue de la Gineste</strong>, le <strong class="text-white">Garage M&amp;D Automobile</strong> accompagne les automobilistes ruthénois et aveyronnais avec un objectif simple : offrir un service honnête, soigné et accessible.
+          </p>
+          <p class="text-slate-400 leading-relaxed mb-8">
+            Nous prenons le temps d'expliquer chaque réparation nécessaire et de vous conseiller au mieux pour prolonger la durée de vie de votre véhicule, sans mauvaises surprises sur la facture.
+          </p>
+
+          <div class="flex flex-wrap gap-6 pt-6 border-t border-slate-800">
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-accent">100%</div>
+              <div class="text-sm text-slate-400 mt-1">Devis transparent</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">6j / 7</div>
+              <div class="text-sm text-slate-400 mt-1">Ouvert du lun. au sam.</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">Rodez</div>
+              <div class="text-sm text-slate-400 mt-1">Av. de la Gineste</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-700/60">
+            <img
+              src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1000&q=80"
+              alt="Atelier mécanique Garage M&D Automobile à Rodez"
+              class="w-full h-80 sm:h-96 object-cover"
+              onerror="this.src='https://placehold.co/1000x700/1e293b/ea580c?text=GARAGE+M%26D+AUTOMOBILE'"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECTION HORAIRES, ACCÈS & CONTACT -->
+  <section id="horaires" class="py-20 sm:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-accent font-semibold text-sm uppercase tracking-widest">Nous trouver &amp; Nous contacter</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slateDark mt-2">
+          Horaires, accès et demande de devis
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Carte Horaires & Accès -->
+        <div class="lg:col-span-5 reveal bg-white rounded-3xl p-8 shadow-xl shadow-slate-900/5 border border-slate-100">
+          <h3 class="font-display font-bold text-2xl text-slateDark mb-6">Informations pratiques</h3>
+
+          <!-- Adresse -->
+          <div class="flex items-start gap-4 mb-6">
+            <div class="w-11 h-11 rounded-xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Adresse</div>
+              <p class="font-semibold text-slateDark text-base mt-0.5">6 Avenue de la Gineste<br />12000 Rodez</p>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="flex items-start gap-4 mb-8">
+            <div class="w-11 h-11 rounded-xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Téléphone</div>
+              <a href="tel:0760623090" class="font-display font-bold text-xl text-slateDark hover:text-accent transition-colors mt-0.5 block">
+                07 60 62 30 90
+              </a>
+            </div>
+          </div>
+
+          <!-- Horaires d'ouverture -->
+          <div class="border-t border-slate-100 pt-6 mb-8">
+            <h4 class="font-display font-bold text-base text-slateDark mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Horaires d'ouverture
+            </h4>
+            <ul class="space-y-2.5 text-sm sm:text-base">
+              <li class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                <span class="text-slate-600">Lundi – Vendredi</span>
+                <span class="font-semibold text-slateDark">9h00 – 18h00</span>
+              </li>
+              <li class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                <span class="text-slate-600">Samedi</span>
+                <span class="font-semibold text-slateDark">10h00 – 16h00</span>
+              </li>
+              <li class="flex justify-between items-center py-1.5">
+                <span class="text-slate-600">Dimanche</span>
+                <span class="font-semibold text-red-600">Fermé</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=6+Avenue+de+la+Gineste+12000+Rodez" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-slateDark hover:bg-slate-800 text-white font-semibold py-3.5 px-6 rounded-xl transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            Itinéraire Google Maps
+          </a>
+        </div>
+
+        <!-- Formulaire de contact / devis -->
+        <div id="contact" class="lg:col-span-7 reveal bg-white rounded-3xl p-8 shadow-xl shadow-slate-900/5 border border-slate-100">
+          <h3 class="font-display font-bold text-2xl text-slateDark mb-2">Demander un devis ou un rendez-vous</h3>
+          <p class="text-slate-500 text-sm sm:text-base mb-8">Décrivez brièvement votre besoin, nous vous rappellerons rapidement.</p>
+
+          <!-- Message de confirmation -->
+          <div id="form-success" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3">
+            <svg class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p class="font-semibold">Demande envoyée avec succès !</p>
+              <p class="text-sm text-emerald-700 mt-0.5">Merci. Le Garage M&amp;D Automobile vous recontactera au plus vite (simulation de maquette).</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nom" class="block text-sm font-semibold text-slateDark mb-1.5">Nom complet *</label>
+                <input type="text" id="nom" name="nom" required placeholder="Ex : Jean Dupont" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-orange-200 outline-none transition-all text-slate-800" />
+              </div>
+              <div>
+                <label for="telephone" class="block text-sm font-semibold text-slateDark mb-1.5">Téléphone *</label>
+                <input type="tel" id="telephone" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-orange-200 outline-none transition-all text-slate-800" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="vehicule" class="block text-sm font-semibold text-slateDark mb-1.5">Véhicule (marque / modèle)</label>
+                <input type="text" id="vehicule" name="vehicule" placeholder="Ex : Peugeot 208 (2019)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-orange-200 outline-none transition-all text-slate-800" />
+              </div>
+              <div>
+                <label for="service" class="block text-sm font-semibold text-slateDark mb-1.5">Type d'intervention</label>
+                <select id="service" name="service" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-orange-200 outline-none transition-all text-slate-800 bg-white">
+                  <option value="Entretien & Révision">Entretien &amp; Révision</option>
+                  <option value="Mécanique générale">Mécanique générale</option>
+                  <option value="Diagnostic électronique">Diagnostic électronique</option>
+                  <option value="Freinage & Suspension">Freinage &amp; Suspension</option>
+                  <option value="Pneumatiques">Pneumatiques</option>
+                  <option value="Pré-contrôle technique">Pré-contrôle technique</option>
+                  <option value="Autre">Autre demande</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-semibold text-slateDark mb-1.5">Message / Détails *</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Expliquez brièvement le souci ou l'entretien souhaité..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-accent focus:ring-2 focus:ring-orange-200 outline-none transition-all text-slate-800 resize-none"></textarea>
+            </div>
+
+            <p id="form-error" class="hidden text-sm font-medium text-red-600">Veuillez renseigner tous les champs obligatoires (*).</p>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-orange-600/20 transition-all hover:-translate-y-0.5">
+              Envoyer ma demande
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PIED DE PAGE (FOOTER) -->
+  <footer class="bg-slateDark text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-center md:text-left">
+          <div class="font-display font-extrabold text-xl text-white tracking-tight">
+            GARAGE M&amp;D <span class="text-accent">AUTOMOBILE</span>
+          </div>
+          <p class="text-sm mt-1">6 Avenue de la Gineste, 12000 Rodez • Tél. : <a href="tel:0760623090" class="text-white hover:text-accent transition-colors">07 60 62 30 90</a></p>
+        </div>
+
+        <a href="#top" class="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white bg-slateCard hover:bg-slate-700 px-4 py-2.5 rounded-xl transition-colors">
+          Retour en haut
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+        <p>© 2026 GARAGE M&amp;D AUTOMOBILE — Tous droits réservés.</p>
+        <p>Mentions légales (maquette de démonstration) • Rodez, Aveyron</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts interactifs -->
+  <script>
+    // Menu mobile
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('hidden');
+          iconClose.classList.toggle('hidden');
+        }
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          if (iconOpen && iconClose) {
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // Animation d'apparition au défilement
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Validation & confirmation simulée du formulaire
+    const form = document.getElementById('contact-form');
+    const successBox = document.getElementById('form-success');
+    const errorBox = document.getElementById('form-error');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (errorBox) errorBox.classList.add('hidden');
+
+        const nom = document.getElementById('nom').value.trim();
+        const telephone = document.getElementById('telephone').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!nom || !telephone || !message) {
+          if (errorBox) errorBox.classList.remove('hidden');
+          return;
+        }
+
+        if (successBox) {
+          successBox.classList.remove('hidden');
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
